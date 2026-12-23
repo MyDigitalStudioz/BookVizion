@@ -692,6 +692,13 @@
           var c = document.getElementById("quizContact").value.trim();
           if (!n) { setError("We need your name — first name is fine."); return false; }
           if (!c) { setError("And a way to reach you — an email or a phone number."); return false; }
+          if (c.indexOf("@") !== -1) {
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)) { setError("That email looks off — it needs an @ and a full address, like you@example.com. Mind checking it?"); return false; }
+          } else {
+            var digits = c.replace(/\D/g, "");
+            if (digits.length === 11 && digits.charAt(0) === "1") digits = digits.slice(1);
+            if (digits.length !== 10) { setError("That phone number doesn't look complete — a full number is 10 digits, area code included. Mind checking it?"); return false; }
+          }
           answers.name = n; answers.contact = c;
         } else if (step.type === "choice") {
           if (!answers[step.key]) { setError("Pick whichever is closest — you can change your mind later."); return false; }
