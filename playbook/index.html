@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
-  <title>The Playbook — BookVizion working notes</title>
-  <meta name="description" content="Internal working notes: how a BookVizion book really gets made and sold, in plain English.">
+  <title>The Playbook — start your book | BookVizion</title>
+  <meta name="description" content="A friendly guide to making a real picture book with BookVizion — the one big choice, what we promise, and a few questions to start yours.">
   <style>
     :root {
       color-scheme: light;
@@ -130,11 +130,13 @@
     h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(36px, 4.6vw, 56px); line-height: 1; letter-spacing: -.03em; margin-bottom: 16px; }
     .section-head p { color: var(--ink-soft); font-size: 17.5px; max-width: 650px; margin-bottom: 0; }
     h3 { font: 500 26px/1.12 var(--font-display); margin-bottom: 10px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border: 1px solid var(--ink); background: transparent; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s ease, color .2s ease, transform .2s ease; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border: 1px solid var(--ink); background: transparent; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; cursor: pointer; border-radius: 10px; transition: background .2s ease, color .2s ease, transform .2s ease; }
     .btn-primary { background: var(--red); border-color: var(--red); color: #fff9f1; box-shadow: 6px 6px 0 var(--gold-soft); }
     .btn-primary:hover { background: var(--red-deep); transform: translate(-2px,-2px); }
     .btn-secondary:hover { background: var(--ink); color: var(--bg); }
     .btn[disabled] { opacity: .45; cursor: default; transform: none; }
+    :root[data-theme="dark"] .btn-primary { background: #b83a30; border-color: #b83a30; }
+    :root[data-theme="dark"] .btn-primary:hover { background: #a93226; }
 
     /* cards */
     .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
@@ -167,7 +169,7 @@
 
     /* dark panel (selling routes get the espresso treatment, like Process on the main site) */
     .panel-dark { background: var(--espresso-panel-gradient); color: #f3e8d8; }
-    .panel-dark .section-index { color: #ef766b; }
+    .panel-dark .section-index { color: #fba79b; }
     .panel-dark .section-head p { color: #bfb2a3; }
     .panel-dark .card { background: rgba(255,250,241,.045); border-color: rgba(226,190,127,.30); box-shadow: none; }
     .panel-dark .card .tag { color: #efc67d; }
@@ -192,7 +194,7 @@
     /* questionnaire */
     .quiz-shell {
       background-color: var(--paper-strong); background-image: var(--card-gradient);
-      border: 1px solid var(--line-strong); box-shadow: var(--shadow);
+      border: 1px solid var(--line-strong); box-shadow: var(--shadow); border-radius: 10px;
       padding: 40px 42px 36px; max-width: 820px;
     }
     .quiz-progress { display: flex; gap: 7px; margin-bottom: 30px; }
@@ -206,7 +208,7 @@
     .quiz-opt {
       text-align: left; padding: 16px 18px; min-height: 56px;
       border: 1px solid var(--line-strong); background: var(--paper);
-      color: var(--ink); font: 600 16px/1.35 var(--font-body); cursor: pointer;
+      color: var(--ink); font: 600 16px/1.35 var(--font-body); cursor: pointer; border-radius: 10px;
       transition: border-color .15s ease, background .15s ease, transform .15s ease;
     }
     .quiz-opt small { display: block; font-weight: 500; color: var(--ink-soft); font-size: 13.5px; margin-top: 3px; }
@@ -215,13 +217,14 @@
     .quiz-input {
       width: 100%; padding: 15px 16px; margin-bottom: 14px;
       border: 1px solid var(--line-strong); background: var(--paper);
-      color: var(--ink); font: 500 16.5px/1.4 var(--font-body);
+      color: var(--ink); font: 500 16.5px/1.4 var(--font-body); border-radius: 10px;
     }
-    .quiz-input::placeholder { color: var(--ink-soft); opacity: .75; }
+    textarea.quiz-input { resize: vertical; min-height: 112px; }
+    .quiz-input::placeholder { color: var(--ink-soft); opacity: 1; }
     .quiz-nav { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
     .quiz-nav .spacer { flex: 1; }
     .quiz-error { color: var(--red); font-size: 14.5px; font-weight: 600; min-height: 22px; margin-bottom: 10px; }
-    .quiz-summary { border: 1px solid var(--line-strong); background: var(--paper); padding: 26px 28px; margin-bottom: 24px; }
+    .quiz-summary { border: 1px solid var(--line-strong); background: var(--paper); padding: 26px 28px; margin-bottom: 24px; border-radius: 10px; }
     .quiz-summary h3 { margin-bottom: 16px; }
     .quiz-summary dl { margin: 0; display: grid; grid-template-columns: 190px 1fr; row-gap: 10px; column-gap: 18px; }
     .quiz-summary dt { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--red); padding-top: 3px; }
@@ -262,18 +265,10 @@
     </div>
   </header>
 
-  <div class="worknote">
-    <div class="wrap">
-      <strong>Working notes</strong>
-      <span>This page isn't linked from the site — it's where we map out how BookVizion really works, in plain English, before any of it faces the public. Draft — expect it to change.</span>
-      <span>Last updated December 22, 2026.</span>
-    </div>
-  </div>
-
   <div class="wrap pb-hero">
     <div class="edition">The Playbook</div>
-    <h1>How a book <em>really</em> gets made — and sold.</h1>
-    <p class="lede">Most people picture a button: type an idea, out comes a book. The truth is a chain of real decisions — what the book is <em>for</em>, how it's built, and what selling it actually involves. This page lays the whole chain out the way we'd explain it to a friend, because that's exactly who keeps asking.</p>
+    <h1>How a book <em>really</em> gets made.</h1>
+    <p class="lede">Most people picture a button: type an idea, out pops a book. The truth is friendlier than that — a handful of real choices, made one at a time, while we do the heavy lifting. It starts with one big choice, just below, and a few questions after that. No publishing knowledge needed — that part is our job.</p>
   </div>
 
   <!-- 01 / THE BIG FORK -->
@@ -283,182 +278,57 @@
         <div class="section-index">01 / THE BIG FORK</div>
         <div>
           <h2>First question: what's it for?</h2>
-          <p>Before styles, before prices, before anything — every book starts at this fork. The two roads lead to completely different projects, and most confusion (and overspending) comes from not knowing which road you're on.</p>
+          <p>Before styles, before prices, before anything — every book starts at this fork. The two roads lead to different projects, and most confusion (and overspending) comes from not knowing which road you're on. Pick the one that sounds like yours; you can always change your mind.</p>
         </div>
       </div>
       <div class="card-grid">
         <article class="card">
           <span class="tag">Road A — The Keepsake</span>
           <h3>For family &amp; friends</h3>
-          <p>The book exists for your people. Grandma gets a copy, the grandkids get a copy, and anyone else can look at it through a private link.</p>
+          <p>The book exists for your people. Grandma gets a copy, the grandkids get a copy, and anyone else can read it through a private link.</p>
           <ul>
             <li>Printed copies for your circle, ordered as you need them</li>
-            <li>A private share link for everyone else</li>
-            <li><strong>No barcode, no stores, no ISBN</strong> — none of that machinery</li>
-            <li>Nothing to sell, no profit — and nothing to manage</li>
+            <li>A private link to share with anyone else</li>
+            <li>Nothing to sell and nothing to manage — no listings, no accounts, no fuss</li>
+            <li>The same care and craft as any book we make</li>
           </ul>
-          <p>Our own first book started exactly here: printed through Lulu, sold by direct links to friends and family, no barcode anywhere on it.</p>
+          <p>Our own first book started exactly here: copies printed for friends and family, and a simple link for everyone else.</p>
         </article>
         <article class="card featured">
           <span class="tag">Road B — For Sale</span>
           <h3>A book the world can buy</h3>
-          <p>The book goes public: listed on Amazon, maybe Barnes &amp; Noble, maybe orderable by bookstores everywhere. That's a real thing — and it's a bigger project than most people expect.</p>
+          <p>The book goes out into the world: listed where books are sold, so anyone can find it and buy a copy. It's a real thing — and a bigger project than most people expect.</p>
           <ul>
-            <li>It needs a <strong>barcode (an ISBN)</strong> — stores can't sell a book without one</li>
-            <li>Every copy printed costs money, and that comes out of every sale</li>
-            <li>Each store system has its own rules, fees, and file requirements</li>
-            <li>It can make money — a few dollars a copy, honestly counted</li>
+            <li>Your book listed for sale, with everything set up properly</li>
+            <li>Every printed copy costs money, and that comes out of what each sale pays you</li>
+            <li>It can earn money — usually a few dollars a copy, honestly counted</li>
+            <li>A few more steps and a little more setup — all of which we handle with you</li>
           </ul>
-          <p>None of it is hard once it's explained. All of it is explained in the next section.</p>
+          <p>None of it is scary once it's explained in plain words — and explaining it, one step at a time, is our job.</p>
         </article>
       </div>
-      <p class="note-line"><strong>Neither road is better.</strong> A keepsake is not a "lesser" book — it's the same craft with none of the retail machinery bolted on. The only mistake is paying for Road B when all you wanted was Road A.</p>
+      <p class="note-line"><strong>Neither road is better.</strong> A keepsake is not a "lesser" book — it's the same craft, without the selling side attached. The only mistake is paying for Road B when all you wanted was Road A.</p>
     </div>
   </section>
 
-  <!-- 02 / IF YOU WANT TO SELL -->
-  <section class="panel-dark" id="selling">
+  <!-- 02 / WHAT WE PROMISE -->
+  <section id="promise">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-index">02 / IF YOU WANT TO SELL</div>
+        <div class="section-index">02 / WHAT WE PROMISE</div>
         <div>
-          <h2>The barcode, the printers, and the honest math.</h2>
-          <p>This is the part nobody outside publishing knows, because nobody ever explains it. Here's the whole thing, in the order it actually comes up.</p>
+          <h2>What we promise, in writing.</h2>
+          <p>Before the questions — the ground rules, so you know exactly how working with us goes.</p>
         </div>
       </div>
-
       <div class="card-grid">
-        <article class="card">
-          <span class="tag">The barcode is the ISBN</span>
-          <h3>One number runs everything</h3>
-          <p>The barcode on the back of any book in any store <strong>is</strong> the book's ISBN, printed as a barcode. No ISBN, no barcode — and no barcode, no store will touch it.</p>
-          <p>Every <strong>format</strong> gets its own ISBN: paperback, hardcover, and ebook are three different products with three different numbers. Once a number is assigned, it's permanent.</p>
-        </article>
-        <article class="card">
-          <span class="tag">Free vs. yours</span>
-          <h3>Who gets to be the publisher?</h3>
-          <p>Printers will offer you a <strong>free ISBN</strong> — and the catch is that whoever supplies the ISBN is listed as the <strong>publisher of record</strong>. Amazon's free ISBN stamps the book "Independently published" and only works on Amazon. Lulu's free ISBN makes Lulu the publisher. Neither one can travel to another store.</p>
-          <p>Your <strong>own</strong> ISBNs come from Bowker (myidentifiers.com), the only official source in the US: <strong>$125 for one, $295 for ten</strong>, plus $25 for the barcode image file. Then <em>you</em> are the publisher — under your own name, or a trade name you choose, called an <strong>imprint</strong>. An imprint is just a name; there's no company to form. Our own books carry the imprint Vizion Press.</p>
-        </article>
-      </div>
-
-      <div class="card-grid three" style="margin-top:22px;">
-        <article class="card">
-          <span class="tag">Route 1</span>
-          <h3>Amazon KDP</h3>
-          <p>Free to publish, and the biggest bookstore on Earth. Amazon prints each copy as it's ordered — about <strong>$5.32 a copy</strong> for a book like ours (54 pages, full color) — and prints the barcode on the back cover for free.</p>
-          <p>You keep 60% of the cover price minus printing: sell at $14.99, keep <strong>about $3.67 a copy</strong>. Paperback is easy; KDP's hardcover only comes in certain sizes and needs at least 75 pages, so not every book can use it. And skip "Expanded Distribution" — it sounds wider but pays far less per copy.</p>
-        </article>
-        <article class="card">
-          <span class="tag">Route 2</span>
-          <h3>IngramSpark</h3>
-          <p>The distributor behind the bookstores: <strong>40,000+</strong> stores, libraries, and online shops can order your book. Setting up a title is free; Ingram takes a small market fee of 1.875% of the cover price. You'll need your own ISBN — and this is the <strong>only route to a hardcover sold on Amazon</strong>.</p>
-          <p>The catch is the discount. Stores buy below cover price, and at the standard 55% discount a small color book can <em>lose</em> money on every sale. At a 40% "short discount," a $24.99 hardcover keeps roughly <strong>$7.50–$8.50 a copy</strong>. Allow returns and returned books get charged back to you at full wholesale — so we start non-returnable.</p>
-        </article>
-        <article class="card">
-          <span class="tag">Route 3</span>
-          <h3>Lulu</h3>
-          <p>Lulu's best trick is <strong>Lulu Direct</strong>: your own selling link, you keep the profit after printing and shipping — and you get your buyers' email addresses, which no one else gives you. Printing costs more than Amazon's (starts about <strong>$8.26 a copy</strong> for a book like ours).</p>
-          <p>Lulu also feeds Amazon and Barnes &amp; Noble through a retail program ($4.99 plus a proof copy) — but it's slow, <strong>6 to 12 weeks</strong>, pays the least per copy, and a book already listed on Amazon can't join it. Order matters.</p>
-        </article>
-      </div>
-
-      <div class="money-strip">
-        <div><strong>≈ $5 a copy</strong><span>What printing one full-color paperback actually costs, before anyone earns a cent. There is no free printing — it's built into every price.</span></div>
-        <div><strong>$125 / $295</strong><span>One ISBN / ten ISBNs from Bowker, if you want to be your own publisher of record. The ten-pack covers several books in both formats.</span></div>
-        <div><strong>A few dollars</strong><span>What a typical sale actually pays the author after the store's cut and printing — real money over time, not a lottery ticket.</span></div>
-      </div>
-
-      <p class="note-line"><strong>About bookstores, honestly:</strong> a listing means a store <em>can</em> order your book — it does not mean they stock it. Real shelf space takes the standard discount, returnable terms, and walking in as a local author. No website does that last part for you. And one more thing nobody mentions: each printer wants the book file built to its own specs — sizes and bleed differ — so a book for sale is really two or three editions of the same book, one per printer. (Barnes &amp; Noble also has its own free press program for bn.com — same story: its own edition, its own ISBN.)</p>
-    </div>
-  </section>
-
-  <!-- 03 / WHAT MAKING A BOOK ACTUALLY INVOLVES -->
-  <section id="making">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="section-index">03 / THE HIDDEN WORK</div>
-        <div>
-          <h2>What "making the book" actually means.</h2>
-          <p>AI helps us draw. It does not make a book. Between an idea — or a nice cover image from ChatGPT — and a book a printer can print and a reader can hold, there's a chain of craft steps. Here they are.</p>
-        </div>
-      </div>
-      <div class="steps-list">
-        <article class="step-card">
-          <div class="num">01</div>
-          <div>
-            <h3>The story, page by page</h3>
-            <p>Before any artwork, the story gets shaped into page beats: what happens on every spread, where the page turns land, what each picture needs to show. A story that reads well as a paragraph can fall apart as a book — this is where that gets fixed.</p>
-          </div>
-        </article>
-        <article class="step-card">
-          <div class="num">02</div>
-          <div>
-            <h3>A character who stays the same</h3>
-            <p>From your photos we build a character recipe — the markings, colors, and features that make your cat, your kid, or your grandma <em>them</em> — then refine it over rounds until it's right. That's what keeps the same character on page 3 and page 30, instead of a similar-looking stranger in every picture.</p>
-          </div>
-        </article>
-        <article class="step-card">
-          <div class="num">03</div>
-          <div>
-            <h3>Finished spreads</h3>
-            <p>A picture book page is a two-page scene — a spread — drawn to the book's exact size, with room left for the words. One pretty square image is not a spread, and it can't be stretched into one after the fact.</p>
-          </div>
-        </article>
-        <article class="step-card">
-          <div class="num">04</div>
-          <div>
-            <h3>Real words, set as real type</h3>
-            <p>The story's words are typeset into the pages with real fonts, placed by hand so they sit naturally in the artwork. Words baked into a generated picture come out misspelled and warped — and they can't be corrected, searched, or reprinted cleanly. Real type can.</p>
-          </div>
-        </article>
-        <article class="step-card">
-          <div class="num">05</div>
-          <div>
-            <h3>A print file, not a picture</h3>
-            <p>The finished book becomes a high-resolution PDF at the exact trim size, with bleed — extra artwork past the edge that gets trimmed off, so color runs to the very edge of the page. Printers reject phone-resolution images on sight, and each printer wants its own version of this file.</p>
-          </div>
-        </article>
-        <article class="step-card">
-          <div class="num">06</div>
-          <div>
-            <h3>A proof in your hands</h3>
-            <p>Before anything goes on sale, a real printed copy gets ordered and checked page by page — colors, margins, the feel of the thing. Screens lie; paper doesn't. Only then does the book go live.</p>
-          </div>
-        </article>
-      </div>
-      <p class="note-line"><strong>So what about the cover you made in ChatGPT?</strong> It's a genuinely good start — a picture we can work from, and proof you can picture your book. But a picture isn't a book: it has no spreads, no print file, no set type. Turning it into one is the six steps above — and that's the part we do.</p>
-    </div>
-  </section>
-
-  <!-- 04 / WHAT WE ASK YOU -->
-  <section id="intake">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="section-index">04 / WHAT WE ASK YOU</div>
-        <div>
-          <h2>Eight questions. That's the whole interview.</h2>
-          <p>Everything we need to start lives in these answers. They're also the step-through at the bottom of this page — walk it yourself and see exactly what a client will see.</p>
-        </div>
-      </div>
-      <div class="q-list">
-        <div class="q-row"><div class="qnum">01</div><div><h3>What's the goal?</h3><p>A keepsake for family and friends — or a book for sale? This decides everything downstream, including whether a barcode is even in the picture.</p></div></div>
-        <div class="q-row"><div class="qnum">02</div><div><h3>Who is the book for?</h3><p>Your grandkids, your mom, every kid in a classroom? The audience shapes the story, the words, and the art.</p></div></div>
-        <div class="q-row"><div class="qnum">03</div><div><h3>Do you have a story, or an idea?</h3><p>A written story is a head start. An idea is fine too — shaping it into a book-shaped story is part of the work.</p></div></div>
-        <div class="q-row"><div class="qnum">04</div><div><h3>Do you have photos?</h3><p>If real people or pets star in the book, photos are how their likeness gets built. No photos, no likeness — the characters come from imagination instead.</p></div></div>
-        <div class="q-row"><div class="qnum">05</div><div><h3>Bringing art, or do we create it?</h3><p>Your own drawings, a ChatGPT cover, a mockup you love — bring it, we'll build from it. Or we create everything from scratch. Both are normal.</p></div></div>
-        <div class="q-row"><div class="qnum">06</div><div><h3>Paperback, hardcover, or both?</h3><p>Different costs, different printers, and — for a book for sale — different ISBNs. Not sure yet is a perfectly good answer.</p></div></div>
-        <div class="q-row"><div class="qnum">07</div><div><h3>When do you need it?</h3><p>A birthday, Christmas, no rush at all? Deadlines are fine — they just belong in the plan from day one, printing and shipping included.</p></div></div>
-        <div class="q-row"><div class="qnum">08</div><div><h3>Your name, and how to reach you</h3><p>So the answers land in front of a human — us — and we can write back.</p></div></div>
-      </div>
-      <div class="card-grid" style="margin-top:30px;">
         <article class="card">
           <span class="tag">The honest notes</span>
           <h3>What we promise, in writing</h3>
           <ul>
             <li><strong>You own your story and your finished book.</strong> Full stop.</li>
             <li>Most books take about <strong>three to four weeks</strong> in production once the storyline is approved — plus printing and shipping time. How fast approvals come back is the biggest variable, and it's in your hands.</li>
-            <li>Changes happen at <strong>set approval gates</strong> — storyline, likeness, spreads, final proof — with two revision rounds at each, so a project never unravels.</li>
+            <li>Changes happen at <strong>set check-in points</strong> — the story, the characters, the pictures, the final proof — with two rounds of changes at each one, so a project never unravels.</li>
             <li><strong>Nothing prints until you approve the final proof.</strong></li>
           </ul>
         </article>
@@ -476,14 +346,14 @@
     </div>
   </section>
 
-  <!-- 05 / START HERE — THE STEP-THROUGH -->
+  <!-- 03 / START HERE — THE STEP-THROUGH -->
   <section id="start">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-index">05 / START HERE</div>
+        <div class="section-index">03 / START HERE</div>
         <div>
-          <h2>The step-through.</h2>
-          <p>The eight questions, one at a time — the way a client will actually meet them. At the end, the answers compile into one tidy summary, the way they'd arrive to us. Try it with a pretend book; nothing here is public yet.</p>
+          <h2>Tell us about your book.</h2>
+          <p>A few questions, one at a time. At the end, your answers compile into one tidy summary and land in our inbox — and we write back. Want to see the looks we work in first? <a href="/styles/" style="color: var(--red); font-weight: 600;">Browse the styles page</a>, then come back and tell us your favorites.</p>
         </div>
       </div>
       <div class="quiz-shell" id="quizShell">
@@ -497,26 +367,9 @@
         </div>
         <input class="hp-field" type="text" id="quizWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="quiz-status" id="quizStatus"></div>
-        <noscript><p style="margin-top:18px;">The step-through needs JavaScript turned on — the same questions are listed in full in the section above.</p></noscript>
+        <noscript><p style="margin-top:18px;">The step-through needs JavaScript turned on. No problem — email us at <a href="mailto:digitalstudioz822@gmail.com">digitalstudioz822@gmail.com</a> and we'll ask you the same questions there.</p></noscript>
       </div>
-    </div>
-  </section>
-
-  <!-- 06 / STILL MAPPING OUT -->
-  <section id="open">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="section-index">06 / STILL MAPPING OUT</div>
-        <div>
-          <h2>Open questions.</h2>
-          <p>What this page hasn't answered yet — our notes to ourselves, so the thinking stays in one place.</p>
-        </div>
-      </div>
-      <div class="q-list">
-        <div class="q-row"><div class="qnum">A</div><div><h3>The one-sentence fork</h3><p>Can the keepsake-vs-sale choice be said in one sentence a friend understands on the first phone call — before any of this page is needed?</p></div></div>
-        <div class="q-row"><div class="qnum">B</div><div><h3>When do we talk ISBN money?</h3><p>Up front, so there are no surprises — or after the free sample spread, when the book already feels real? Both have a case; we haven't picked.</p></div></div>
-        <div class="q-row"><div class="qnum">C</div><div><h3>The bring-list</h3><p>A one-page checklist version of "what we need from you" — story, photos, art, approvals — that a client can literally check off as they gather things.</p></div></div>
-      </div>
+      <p class="note-line" style="margin-top:22px;">Curious what your book could look like? <a href="/styles/" style="color: var(--red); font-weight: 600;">Browse the styles we work in</a> — then tell us your favorites in the "anything else" box near the end.</p>
     </div>
   </section>
 
@@ -524,8 +377,8 @@
     <div class="wrap footer-row">
       <p class="footer-line">Anybody's story. <em>Made into a real book.</em></p>
       <div class="footer-meta">
-        The Playbook — BookVizion working notes.<br>
-        Not a public page. Draft, December 2026.
+        The Playbook — BookVizion.<br>
+        Questions? <a href="mailto:digitalstudioz822@gmail.com">digitalstudioz822@gmail.com</a>
       </div>
     </div>
   </footer>
@@ -555,16 +408,21 @@
       var STEPS = [
         { key: "goal", label: "The goal", type: "choice",
           q: "What's the goal for this book?",
-          hint: "The big fork. It decides everything downstream — including whether a barcode is even in the picture.",
+          hint: "The big fork — everything else follows from this one. There's no wrong answer, and you can change your mind.",
           options: [
-            { v: "Keepsake — for family & friends", t: "A keepsake for family & friends", s: "Private link, printed copies for your circle. No barcode, no stores." },
-            { v: "For sale — a book the world can buy", t: "A book for sale", s: "Public listing, barcode/ISBN, stores — the Road B machinery." },
-            { v: "Not sure yet", t: "Not sure yet", s: "Completely fine. That's what the Playbook above is for." }
+            { v: "Keepsake — for family & friends", t: "A keepsake for family & friends", s: "Printed copies for the people you love, plus a private link to share. Nothing to sell, nothing to manage." },
+            { v: "For sale — a book other people can buy", t: "A book other people can buy", s: "Listed where books are sold, so anyone can find it and buy a copy. We'll walk through what that involves, together." },
+            { v: "Not sure yet", t: "Not sure yet", s: "Completely fine — that's what these questions are for." }
           ] },
         { key: "audience", label: "Who it's for", type: "text",
           q: "Who is this book for?",
           hint: "Your grandkids, your mom, every kid in a classroom — the audience shapes the story, the words, and the art.",
           placeholder: "e.g. My grandkids, ages 3 and 5" },
+        { key: "about", label: "About the book", type: "textarea",
+          q: "What's the book about?",
+          hint: "The story idea, in your own words. Who's in it? What happens? A sentence is fine — a whole page is fine too.",
+          placeholder: "e.g. Our golden retriever throws Grandma a surprise birthday party…",
+          emptyError: "A sentence or two is plenty — just tell it the way you'd tell a friend." },
         { key: "story", label: "Starting point", type: "choice",
           q: "Do you have a story, or an idea?",
           hint: "",
@@ -573,13 +431,13 @@
             { v: "An idea we'll shape together", t: "Just an idea", s: "Perfectly normal. Shaping it into a book is part of the work." },
             { v: "Somewhere in between", t: "Somewhere in between", s: "Notes, a few scenes, a voice memo — pieces of it exist." }
           ] },
-        { key: "photos", label: "Photos for likeness", type: "choice",
-          q: "Do you have photos we can build likenesses from?",
-          hint: "",
+        { key: "photos", label: "Your photos", type: "choice",
+          q: "Do you have photos of the real people or pets in the book?",
+          hint: "No need to send them now — after we write back, you can email them to us or share a link to a folder, whichever is easiest.",
           options: [
-            { v: "Yes — I have photos", t: "Yes, I have photos", s: "If real people or pets are starring, photos are how they stay themselves on every page." },
+            { v: "Yes — I have photos", t: "Yes, I have photos", s: "Photos help the characters look like themselves on every page." },
             { v: "Not yet", t: "Not yet", s: "We can tell you exactly what to gather." },
-            { v: "No likeness needed — all imagination", t: "No — it's all imagination", s: "Invented characters; no real faces to match." }
+            { v: "No photos needed — all imagination", t: "No — it's all imagination", s: "Invented characters; no real faces to match." }
           ] },
         { key: "art", label: "The artwork", type: "choice",
           q: "Are you bringing art, or do we create it?",
@@ -589,6 +447,14 @@
             { v: "Bringing my own art or mockups", t: "I'm bringing art or mockups", s: "Drawings, a ChatGPT cover, a mockup you love — we build from it." },
             { v: "A mix of both", t: "A mix of both", s: "Some pieces exist; we make the rest match." }
           ] },
+        { key: "style", label: "A look you love", type: "choice",
+          q: "Have you seen a look you love for the pictures?",
+          hint: "Our styles page — bookvizion.com/styles — shows the looks we work in. Worth a browse after this, if you haven't yet.",
+          options: [
+            { v: "I'll browse the styles page", t: "I'll browse the styles page", s: "And tell you my favorites when you write back." },
+            { v: "I have a look in mind", t: "I have a look in mind", s: "Describe it in the “anything else” box near the end." },
+            { v: "No idea yet — surprise me", t: "No idea yet", s: "We'll suggest looks that fit your story." }
+          ] },
         { key: "format", label: "Format", type: "choice",
           q: "Paperback, hardcover, or both?",
           hint: "",
@@ -596,15 +462,39 @@
             { v: "Paperback", t: "Paperback" },
             { v: "Hardcover", t: "Hardcover" },
             { v: "Both", t: "Both" },
-            { v: "Not sure yet", t: "Not sure yet", s: "We'll walk through the costs and the printers." }
+            { v: "Not sure yet", t: "Not sure yet", s: "We'll walk through the costs and the choices together, in plain words." }
+          ] },
+        { key: "copies", label: "How many copies", type: "choice",
+          q: "Roughly how many copies are you thinking?",
+          hint: "",
+          options: [
+            { v: "Just a few — for family", t: "Just a few", s: "One for Grandma, a few for the grandkids…" },
+            { v: "A small batch (10–30)", t: "A small batch", s: "Enough for the whole family, and then some." },
+            { v: "More than 30", t: "More than 30", s: "A bigger circle — or a group gift." },
+            { v: "As many as people want to buy", t: "As many as people buy", s: "For a book that's going out for sale." },
+            { v: "Not sure yet", t: "Not sure yet", s: "We'll help you land on a number." }
+          ] },
+        { key: "budget", label: "Budget", type: "choice",
+          q: "Do you have a budget in mind?",
+          hint: "Honest helps us shape the plan. “Not sure yet” is a perfectly good answer.",
+          options: [
+            { v: "Under $250", t: "Under $250" },
+            { v: "$250 – $500", t: "$250 – $500" },
+            { v: "$500 – $750", t: "$500 – $750" },
+            { v: "Over $750", t: "Over $750" },
+            { v: "Not sure yet", t: "Not sure yet" }
           ] },
         { key: "when", label: "When it's needed", type: "text",
           q: "When do you need it?",
           hint: "A birthday, Christmas, a special date — or no rush at all. Deadlines are fine; they just belong in the plan from day one, printing and shipping included.",
           placeholder: "e.g. By Christmas — or: no rush" },
+        { key: "notes", label: "Anything else", type: "textarea", optional: true, emptyValue: "Nothing added",
+          q: "Anything else we should know?",
+          hint: "Optional — a gift occasion, a dedication you'd love, a worry, anything at all.",
+          placeholder: "Anything at all…" },
         { key: "contact", label: "You", type: "contact",
           q: "Last thing — who are you, and how do we reach you?",
-          hint: "So these answers land in front of a human (us), and we can write back." }
+          hint: "So these answers land in front of a human (us), and we can write back. An email, a phone number, or your social @handle all work." }
       ];
 
       var body = document.getElementById("quizBody");
@@ -626,6 +516,10 @@
       }
       function setError(msg) { errorEl.textContent = msg || ""; }
       function setStatus(msg, cls) { statusEl.textContent = msg || ""; statusEl.className = "quiz-status" + (cls ? " " + cls : ""); }
+      function setStatusHTML(html, cls) { statusEl.innerHTML = html || ""; statusEl.className = "quiz-status" + (cls ? " " + cls : ""); }
+      function sendFailed() {
+        setStatusHTML("Sending didn't go through — but your summary is right above. Use “Copy the summary” and email it to us at <a href=\"mailto:digitalstudioz822@gmail.com\">digitalstudioz822@gmail.com</a>, or try Send once more.", "bad");
+      }
 
       function paintProgress() {
         var segs = progress.children;
@@ -654,9 +548,11 @@
           html += '</div>';
         } else if (step.type === "text") {
           html += '<input class="quiz-input" id="quizText" type="text" maxlength="300" placeholder="' + esc(step.placeholder || "") + '" value="' + esc(answers[step.key] || "") + '">';
+        } else if (step.type === "textarea") {
+          html += '<textarea class="quiz-input" id="quizText" rows="4" maxlength="1200" placeholder="' + esc(step.placeholder || "") + '">' + esc(answers[step.key] || "") + '</textarea>';
         } else if (step.type === "contact") {
           html += '<input class="quiz-input" id="quizName" type="text" maxlength="120" autocomplete="name" placeholder="Your name" value="' + esc(answers.name || "") + '">'
-            + '<input class="quiz-input" id="quizContact" type="text" maxlength="160" autocomplete="email" placeholder="Email or phone — however you like to be reached" value="' + esc(answers.contact || "") + '">';
+            + '<input class="quiz-input" id="quizContact" type="text" maxlength="160" autocomplete="email" placeholder="Email, phone, or your @handle" value="' + esc(answers.contact || "") + '">';
         }
         body.innerHTML = html;
 
@@ -683,21 +579,27 @@
       function collect() {
         var step = STEPS[idx];
         if (!step) return true;
-        if (step.type === "text") {
+        if (step.type === "text" || step.type === "textarea") {
           var v = document.getElementById("quizText").value.trim();
-          if (!v) { setError("Give us a line or two — anything honest helps."); return false; }
+          if (!v) {
+            if (step.optional) { answers[step.key] = step.emptyValue || "Nothing added"; return true; }
+            setError(step.emptyError || "Give us a line or two — anything honest helps.");
+            return false;
+          }
           answers[step.key] = v;
         } else if (step.type === "contact") {
           var n = document.getElementById("quizName").value.trim();
           var c = document.getElementById("quizContact").value.trim();
           if (!n) { setError("We need your name — first name is fine."); return false; }
-          if (!c) { setError("And a way to reach you — an email or a phone number."); return false; }
-          if (c.indexOf("@") !== -1) {
+          if (!c) { setError("And a way to reach you — an email, a phone number, or your @handle."); return false; }
+          if (/^@[\w.]{2,}$/.test(c)) {
+            // A social handle (e.g. @yourname) — a perfectly good way to reach someone.
+          } else if (c.indexOf("@") !== -1) {
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)) { setError("That email looks off — it needs an @ and a full address, like you@example.com. Mind checking it?"); return false; }
           } else {
             var digits = c.replace(/\D/g, "");
             if (digits.length === 11 && digits.charAt(0) === "1") digits = digits.slice(1);
-            if (digits.length !== 10) { setError("That phone number doesn't look complete — a full number is 10 digits, area code included. Mind checking it?"); return false; }
+            if (digits.length !== 10) { setError("That doesn't look complete — an email, a full 10-digit phone number, or your @handle all work. Mind checking it?"); return false; }
           }
           answers.name = n; answers.contact = c;
         } else if (step.type === "choice") {
@@ -763,15 +665,15 @@
           }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
             .then(function (res) {
               if (res && res.ok) {
-                setStatus("Sent — thank you. We'll write back at the contact you gave us.", "ok");
+                setStatus("Sent — thank you. We'll write back at the contact you gave us, usually within a day or two.", "ok");
               } else {
                 sendBtn.disabled = false;
-                setStatus("Sending didn't go through — but your summary is right above. Use “Copy the summary” and send it to us any way you like.", "bad");
+                sendFailed();
               }
             })
             .catch(function () {
               sendBtn.disabled = false;
-              setStatus("Sending didn't go through — but your summary is right above. Use “Copy the summary” and send it to us any way you like.", "bad");
+              sendFailed();
             });
         });
       }
