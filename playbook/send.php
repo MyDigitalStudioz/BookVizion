@@ -10,6 +10,13 @@
 
 header('Content-Type: application/json');
 
+// Every submission attempt leaves one line in a private log outside the
+// web root, so a missing inquiry is always explainable after the fact.
+function pb_log($msg) {
+    $path = dirname(__DIR__, 2) . '/private/playbook-sends.log';
+    @file_put_contents($path, date('Y-m-d H:i:s') . ' ' . $msg . "\n", FILE_APPEND | LOCK_EX);
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode(['ok' => false, 'error' => 'method']);
@@ -20,13 +27,20 @@ $raw = file_get_contents('php://input');
 $data = json_decode($raw, true);
 if (!is_array($data) || !isset($data['answers']) || !is_array($data['answers'])) {
     http_response_code(422);
+    pb_log('REJECT bad_payload');
     echo json_encode(['ok' => false, 'error' => 'bad_payload']);
     exit;
 }
 
-// Honeypot: humans never see or fill this field.
-if (!empty($data['website'])) {
-    // Pretend success so bots learn nothing.
+// Honeypot: humans never see or fill these fields. The current field is
+// bv_ref; the legacy website key is still honored for cached pages.
+$hp = '';
+foreach (['bv_ref', 'website'] as $hk) { if (!empty($data[$hk])) $hp .= (string) $data[$hk]; }
+if ($hp !== '') {
+    // Pretend success so bots learn nothing — but log it, so a real
+    // visitor whose browser autofills the trap is never a mystery.
+    pb_log('HONEYPOT tripped value=' . substr(preg_replace('/\s+/', ' ', $hp), 0, 60)
+        . ' ua=' . substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 120));
     echo json_encode(['ok' => true]);
     exit;
 }
@@ -60,6 +74,7 @@ foreach ($fields as $key => $label) {
     if (strlen($v) > $cap) $v = substr($v, 0, $cap);
     if ($v === '') {
         http_response_code(422);
+        pb_log('REJECT missing_' . $key);
         echo json_encode(['ok' => false, 'error' => 'missing_' . $key]);
         exit;
     }
@@ -85,6 +100,7 @@ if ($contactIsEmail) {
 }
 
 $sent = @mail($to, $subject, $body, $headers);
+pb_log(($sent ? 'SENT' : 'MAIL_FAIL') . ' name=' . substr($clean['name'], 0, 40));
 
 // Confirmation copy for the visitor — only when they left an email
 // address (a phone number or an @handle gets no email, gracefully).
