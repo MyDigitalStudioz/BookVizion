@@ -231,6 +231,11 @@
     .quiz-summary dd { margin: 0; font-size: 16px; }
     .quiz-status { font-size: 15px; margin-top: 16px; min-height: 24px; }
     .quiz-status.ok { color: var(--gold); font-weight: 700; }
+    .quiz-shell.sent > .quiz-nav, .quiz-shell.sent > .quiz-progress { display: none; }
+    .quiz-sent { text-align: center; padding: 26px 0 8px; }
+    .sent-badge { width: 66px; height: 66px; margin: 0 auto 16px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; }
+    .quiz-sent .quiz-nav { justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .quiz-sent .quiz-hint { max-width: 520px; margin-left: auto; margin-right: auto; }
     .quiz-status.bad { color: var(--red); font-weight: 600; }
     .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
@@ -365,7 +370,7 @@
           <span class="spacer"></span>
           <button class="btn btn-primary" id="quizNext" type="button">Next →</button>
         </div>
-        <input class="hp-field" type="text" id="quizWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input class="hp-field" type="text" id="quizWebsite" name="bv_ref" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="quiz-status" id="quizStatus"></div>
         <noscript><p style="margin-top:18px;">The step-through needs JavaScript turned on. No problem — email us at <a href="mailto:digitalstudioz822@gmail.com">digitalstudioz822@gmail.com</a> and we'll ask you the same questions there.</p></noscript>
       </div>
@@ -629,6 +634,35 @@
         return lines.join("\n");
       }
 
+      function renderSent() {
+        var shell = document.getElementById("quizShell");
+        shell.classList.add("sent");
+        setStatus("");
+        var contact = answers.contact || "";
+        var looksEmail = contact.indexOf("@") > 0 && contact.indexOf(".") > contact.indexOf("@");
+        var html = '<div class="quiz-sent">'
+          + '<div class="sent-badge" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>'
+          + '<div class="quiz-step-label">All sent</div>'
+          + '<div class="quiz-q">Your inquiry is on its way.</div>'
+          + '<p class="quiz-hint">Thank you' + (answers.name ? ', ' + esc(answers.name) : '') + ' \u2014 we\'ll write back at ' + esc(contact) + ', usually within a day or two.'
+          + (looksEmail ? ' A copy of your summary is on its way to that inbox too.' : '') + '</p>'
+          + '<div class="quiz-nav"><a class="btn btn-primary" href="/">Back to BookVizion</a>'
+          + '<button class="btn btn-secondary" id="quizCopy2" type="button">Copy the summary</button>'
+          + '<button class="btn btn-secondary" id="quizAgain" type="button">Start a new inquiry</button></div></div>';
+        body.innerHTML = html;
+        document.getElementById("quizAgain").addEventListener("click", function () {
+          shell.classList.remove("sent");
+          answers = {}; idx = 0; setStatus(""); render();
+        });
+        document.getElementById("quizCopy2").addEventListener("click", function () {
+          var txt = summaryText();
+          function done() { setStatus("Copied \u2014 paste it anywhere: an email, a note, a text to us.", "ok"); }
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { setStatus("Copy didn't work in this browser.", "bad"); });
+          else setStatus("Copy isn't available in this browser.", "bad");
+        });
+        if (shell.scrollIntoView) shell.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
       function renderReview() {
         nextBtn.style.display = "none";
         var rows = summaryRows();
@@ -657,7 +691,7 @@
           var sendBtn = document.getElementById("quizSend");
           sendBtn.disabled = true;
           setStatus("Sending…");
-          var payload = { answers: answers, website: document.getElementById("quizWebsite").value };
+          var payload = { answers: answers, bv_ref: document.getElementById("quizWebsite").value };
           fetch("send.php", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -665,7 +699,7 @@
           }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
             .then(function (res) {
               if (res && res.ok) {
-                setStatus("Sent — thank you. We'll write back at the contact you gave us, usually within a day or two.", "ok");
+                renderSent();
               } else {
                 sendBtn.disabled = false;
                 sendFailed();
