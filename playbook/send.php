@@ -3,8 +3,10 @@
 // Accepts the questionnaire answers as JSON and emails one compiled
 // summary to the studio inbox. Recipient is fixed here on purpose:
 // it is never taken from the request, so this can never be a relay.
-// Defenses: POST-only, JSON-only, honeypot field, strict field list,
-// length caps, plain-text body (no HTML, no user-controlled headers).
+// When the visitor leaves an email address, it also sends them a
+// confirmation copy of what they sent. Defenses: POST-only,
+// JSON-only, honeypot field, strict field list, length caps,
+// plain-text body (no HTML, no user-controlled headers).
 
 header('Content-Type: application/json');
 
@@ -32,21 +34,30 @@ if (!empty($data['website'])) {
 $fields = [
     'goal'     => 'The goal',
     'audience' => "Who it's for",
+    'about'    => 'What the book is about',
     'story'    => 'Starting point',
     'photos'   => 'Photos for likeness',
     'art'      => 'The artwork',
+    'style'    => 'A look they love',
     'format'   => 'Format',
+    'copies'   => 'How many copies',
+    'budget'   => 'Budget',
     'when'     => "When it's needed",
+    'notes'    => 'Anything else',
     'name'     => 'Name',
     'contact'  => 'Reach them at',
 ];
+
+// Longer caps for the free-writing fields.
+$caps = ['about' => 1200, 'notes' => 1200];
 
 $clean = [];
 foreach ($fields as $key => $label) {
     $v = isset($data['answers'][$key]) ? (string) $data['answers'][$key] : '';
     $v = trim(strip_tags($v));
     $v = preg_replace('/\s+/', ' ', $v);
-    if (strlen($v) > 300) $v = substr($v, 0, 300);
+    $cap = isset($caps[$key]) ? $caps[$key] : 300;
+    if (strlen($v) > $cap) $v = substr($v, 0, $cap);
     if ($v === '') {
         http_response_code(422);
         echo json_encode(['ok' => false, 'error' => 'missing_' . $key]);
@@ -67,9 +78,36 @@ $lines[] = '— Sent from bookvizion.com/playbook/';
 $body = implode("\n", $lines) . "\n";
 
 $headers = "Content-Type: text/plain; charset=UTF-8\r\n";
-if (filter_var($clean['contact'], FILTER_VALIDATE_EMAIL)) {
+$headers .= "From: BookVizion Playbook <playbook@bookvizion.com>\r\n";
+$contactIsEmail = filter_var($clean['contact'], FILTER_VALIDATE_EMAIL) !== false;
+if ($contactIsEmail) {
     $headers .= 'Reply-To: ' . $clean['contact'] . "\r\n";
 }
 
 $sent = @mail($to, $subject, $body, $headers);
+
+// Confirmation copy for the visitor — only when they left an email
+// address (a phone number or an @handle gets no email, gracefully).
+if ($sent && $contactIsEmail) {
+    $cSubject = 'We got your book inquiry — BookVizion';
+    $cLines = [
+        'Hi ' . $clean['name'] . ',',
+        '',
+        "Thank you — your answers just reached us at BookVizion. Here's what you sent:",
+        '',
+    ];
+    foreach ($fields as $key => $label) {
+        if ($key === 'name' || $key === 'contact') continue;
+        $cLines[] = $label . ': ' . $clean[$key];
+    }
+    $cLines[] = '';
+    $cLines[] = "We'll write back at this address, usually within a day or two.";
+    $cLines[] = '';
+    $cLines[] = '— BookVizion';
+    $cBody = implode("\n", $cLines) . "\n";
+    $cHeaders = "Content-Type: text/plain; charset=UTF-8\r\n";
+    $cHeaders .= "From: BookVizion Playbook <playbook@bookvizion.com>\r\n";
+    @mail($clean['contact'], $cSubject, $cBody, $cHeaders);
+}
+
 echo json_encode(['ok' => $sent === true]);
